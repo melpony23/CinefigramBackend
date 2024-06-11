@@ -41,8 +41,8 @@ yarn sequelize-cli model:generate --name [nombre] --attributes [atributos]
 Este comando crea automaticamente las migraciones para cada modelo. Para agregar dependencias, asociaciones u  otros factores, se trabajo en los archivos correspondientes directamente.
 ### Entidades
 ```
-#Usuarios:
-yarn sequelize-cli model:generate --name Usuario --attributes username:string,email:string,contraseña:string,fotoPerfil:string,descripcion:text,seguidos:integer,seguidores:integer,verificacion:boolean,esAdmin:boolean
+#Usuarios: (los atributos de seguidor y seguidores se obtienen mediante un metodo, asi que no van en la base de datos. El metodo consulta la relacion usuario-seguidor.)
+yarn sequelize-cli model:generate --name Usuario --attributes username:string,email:string,contraseña:string,fotoPerfil:string,descripcion:text,verificacion:boolean,esAdmin:boolean
 
 #Peliculas
 yarn sequelize-cli model:generate --name Pelicula --attributes titulo:string,imagen:string,sinopsis:text,fechaEstreno:date,ranking:float,genero:string,director:string,cast:string,clasificacion:string
@@ -78,13 +78,16 @@ yarn sequelize-cli migration:generate --name create-playlist-usuario
 
 # Tabla para relacionar que logro tiene un usuario
 yarn sequelize-cli migration:generate --name create-logro-usuario
+
+# Tabla para relacionar que un usuario tiene un seguidor
+yarn sequelize-cli migration:generate --name create-usuario-seguidor
 ```
 Para correr todas las migraciones se utiliza el siguiente comando:
 ```
 yarn sequelize-cli db:migrate
 ```
 ### Seeds
-Para generar las seeds use los  comandos:
+Para generar las seeds se usa el comando:
 ```
 yarn sequelize-cli seed:generate --name [nombre]
 #ejemplo:
