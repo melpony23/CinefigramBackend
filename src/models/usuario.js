@@ -1,0 +1,124 @@
+'use strict';
+const {
+  Model
+} = require('sequelize');
+module.exports = (sequelize, DataTypes) => {
+  class Usuario extends Model {
+
+    static associate(models) {
+      // ASOCIACIONES
+      Usuario.hasMany(models.Playlist, {
+        foreignKey: 'usuarioId',
+        as: 'playlists',
+      });
+
+      Usuario.hasMany(models.Review, {
+        foreignKey: 'usuarioId',
+        as: 'reviews',
+      });
+
+      Usuario.hasMany(models.Comentario, {
+        foreignKey: 'usuarioId',
+        as: 'comentarios',
+      });
+
+      Usuario.belongsToMany(models.Playlist, {
+        through: 'PlaylistUsuarios',
+        as: 'likedPlaylists',
+        foreignKey: 'usuarioId'
+      });
+
+      Usuario.belongsToMany(models.Logro, {
+        through: 'UsuarioLogros',
+        as: 'logros',
+        foreignKey: 'usuarioId'
+      });
+
+      Usuario.belongsToMany(models.Usuario, {
+        through: 'UsuarioSeguidores',
+        as: 'seguidores',
+        foreignKey: 'usuarioId',
+        otherKey: 'seguidorId'
+      });
+
+      Usuario.belongsToMany(models.Usuario, {
+        through: 'UsuarioSeguidores',
+        as: 'seguidos',
+        foreignKey: 'seguidorId',
+        otherKey: 'usuarioId'
+      });
+    }
+    //  METODOS
+    async countSeguidos() {
+      const { UsuarioSeguidores } = require('./index'); 
+      const count = await UsuarioSeguidores.count({ where: { usuarioId: this.id } });
+      return count;
+    }
+    
+    async countSeguidores() {
+      const { UsuarioSeguidores } = require('./index'); 
+      const count = await UsuarioSeguidores.count({ where: { seguidorId: this.id } });
+      return count;
+    }
+
+    async actualizarSeguidosYSeguidores() {
+      const seguidosAntiguos = this.seguidos;
+      const seguidoresAntiguos = this.seguidores;
+      const seguidos = await this.countSeguidos();
+      const seguidores = await this.countSeguidores();
+      if (seguidos !== seguidosAntiguos || seguidores !== seguidoresAntiguos) {
+        this.seguidos = seguidos;
+        this.seguidores = seguidores;
+        await this.save();
+      }
+    }
+  }
+  Usuario.init({
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    username: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+    },
+    email: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+      validate: {
+        isEmail: true,
+      }},
+    contraseña: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    fotoPerfil: DataTypes.STRING,
+    descripcion: DataTypes.TEXT,
+    seguidos: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0,
+    },
+    seguidores: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0,
+    },
+    verificacion: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
+    },
+    esAdmin: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
+    },
+  }, {
+    sequelize,
+    modelName: 'Usuario',
+  });
+  Usuario.afterSave(async (usuario, options) => {
+    await usuario.actualizarSeguidosYSeguidores();
+  });
+  return Usuario;
+};
