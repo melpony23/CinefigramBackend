@@ -40,6 +40,13 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.INTEGER,
       defaultValue: 0,
     },
+    calificacion: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      validate: {
+        min: 1,
+        max: 5
+      },
     dislikes: {
       type: DataTypes.INTEGER,
       defaultValue: 0,

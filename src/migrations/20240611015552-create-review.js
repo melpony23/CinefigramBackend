@@ -18,6 +18,9 @@ module.exports = {
       likes: {
         type: Sequelize.INTEGER
       },
+      calificacion: {
+        type: Sequelize.INTEGER
+      },
       estado: {
         type: Sequelize.STRING
       },
