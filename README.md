@@ -1,6 +1,44 @@
 # AMIMIR_backend
-backend
+Aca se encuentra la documentación para la instalación de la BDD y la API.
 
+## Postgres
+Comandos necesarios para inicializar la base de datos con postgres.
+```
+1. Inicializar psql: sudo -u postgres psql (En terminal)
+2. Crear el usuario de postgres: sudo -u postgres createuser --superuser amimir (terminal)
+3. Crear la base de datos: sudo -u postgres createdb amimir_db (En terminal)
+4. Crear la clave del usuario:  ALTER USER amimir WITH PASSWORD '12345678'; (En postgres)
+5. Conectarse a la base de datos: psql -U amimir -d amimir_db -h 127.0.0.1 (En terminal)
+```
+## Entorno
+Una vez creada la base de datos e inicializado psql, se debe crear un archivo `.env`
+
+```
+1. El usuario es 'amimir'
+2. La contraseña es '12345678'
+3. El nombre de la base de datos 'amimir_db'
+4. El host es 127.0.0.1
+5. El puerto es 3000
+```
+El archivo `.env` esta en el siguiente formato:
+```
+DB_USERNAME='amimir'
+DB_PASSWORD='12345678'
+DB_NAME='amimir_db'
+DB_HOST=127.0.0.1
+PORT=3000
+```
+## Sequelize
+
+Comandos de terminal necesarios para generar los modelos y las migraciones de la base de datos.
+
+### Crear Modelos y Relaciones
+
+Para crear los modelos se usa el siguiente comando de sequelize
+```
+yarn sequelize-cli model:generate --name [nombre] --attributes [atributos] 
+```
+Este comando crea automaticamente las migraciones para cada modelo. Para agregar dependencias, asociaciones u  otros factores, se trabajo en los archivos correspondientes directamente.
 ### Entidades
 ```
 #Usuarios:
