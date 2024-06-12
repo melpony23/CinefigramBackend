@@ -57,7 +57,7 @@ module.exports = (sequelize, DataTypes) => {
       defaultValue: DataTypes.NOW,
     },
     usuarioId: {
-      type: DataTypes.UUID,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'Usuarios', 
@@ -65,7 +65,7 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
     peliculaId: {
-      type: DataTypes.UUID,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'Peliculas', 
@@ -73,7 +73,7 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
     
-  }, {
+  }}, {
     sequelize,
     modelName: 'Review',
   });

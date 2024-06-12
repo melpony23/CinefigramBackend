@@ -37,7 +37,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     estado: DataTypes.STRING,
     usuarioId: {
-      type: DataTypes.UUID,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'Usuarios',
@@ -45,7 +45,7 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
     reviewId: {
-      type: DataTypes.UUID,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'Reviews',
