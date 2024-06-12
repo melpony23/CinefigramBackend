@@ -49,7 +49,7 @@ module.exports = (sequelize, DataTypes) => {
       defaultValue: true,
     },
     usuarioId: {
-      type: DataTypes.UUID,
+      type: DataTypes.INTEGER,
       allowNull: false,
       references: {
         model: 'Usuarios',
