@@ -40,7 +40,7 @@ router.get('playlist.showByUsuario', '/usuario/:id', async (ctx) => {
 })
 
 // GET '/:id' : MOSTRAR UNA PLAYLIST
-router.get('playlist.showOne', '/:id', async (ctx) => {
+router.get('playlist.showOne', '/unica/:id', async (ctx) => {
     try {
         const playlist = await Playlist.findByPk(ctx.params.id)
         if (playlist) {
@@ -59,7 +59,7 @@ router.get('playlist.showOne', '/:id', async (ctx) => {
 // GET '/populares'  : MOSTRAR CANT DE PLAYLISTS POPULARES
 router.get('playlist.populares', '/populares', async (ctx) => {
     try {
-        const playlists = await Playlist.findAll({ order: ['likes', 'DESC'] }, { limit: 4 })
+        const playlists = await Playlist.findAll({ order: [['likes', 'DESC']] }, { limit: 4 })
         ctx.status = 200;
         ctx.body = playlists;
     } catch (error) {
