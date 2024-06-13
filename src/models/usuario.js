@@ -1,12 +1,10 @@
 'use strict';
-const {
-  Model
-} = require('sequelize');
+const { Model } = require('sequelize');
+
 module.exports = (sequelize, DataTypes) => {
   class Usuario extends Model {
-
     static associate(models) {
-      // ASOCIACIONES
+      // Definición de asociaciones
       Usuario.hasMany(models.Playlist, {
         foreignKey: 'usuarioId',
         as: 'playlists',
@@ -48,31 +46,34 @@ module.exports = (sequelize, DataTypes) => {
         otherKey: 'usuarioId'
       });
     }
-    //  METODOS
-    async countSeguidos() {
-      const { UsuarioSeguidores } = require('./index'); 
-      const count = await UsuarioSeguidores.count({ where: { usuarioId: this.id } });
-      return count;
-    }
-    
-    async countSeguidores() {
-      const { UsuarioSeguidores } = require('./index'); 
-      const count = await UsuarioSeguidores.count({ where: { seguidorId: this.id } });
-      return count;
-    }
 
-    async actualizarSeguidosYSeguidores() {
-      const seguidosAntiguos = this.seguidos;
-      const seguidoresAntiguos = this.seguidores;
-      const seguidos = await this.countSeguidos();
-      const seguidores = await this.countSeguidores();
-      if (seguidos !== seguidosAntiguos || seguidores !== seguidoresAntiguos) {
-        this.seguidos = seguidos;
-        this.seguidores = seguidores;
-        await this.save();
-      }
-    }
+    //REVISAR ESTOS METODOS QUE DABAN ERROR PARA LOGIN Y REGISTRO DE USUARIOS
+    // Métodos personalizados que estaban causando errores
+    // async countSeguidos() {
+    //   const { UsuarioSeguidores } = require('./index'); 
+    //   const count = await UsuarioSeguidores.count({ where: { usuarioId: this.id } });
+    //   return count;
+    // }
+    
+    // async countSeguidores() {
+    //   const { UsuarioSeguidores } = require('./index'); 
+    //   const count = await UsuarioSeguidores.count({ where: { seguidorId: this.id } });
+    //   return count;
+    // }
+
+    // async actualizarSeguidosYSeguidores() {
+    //   const seguidosAntiguos = this.seguidos;
+    //   const seguidoresAntiguos = this.seguidores;
+    //   const seguidos = await this.countSeguidos();
+    //   const seguidores = await this.countSeguidores();
+    //   if (seguidos !== seguidosAntiguos || seguidores !== seguidoresAntiguos) {
+    //     this.seguidos = seguidos;
+    //     this.seguidores = seguidores;
+    //     await this.save();
+    //   }
+    // }
   }
+
   Usuario.init({
     id: {
       type: DataTypes.INTEGER,
@@ -90,21 +91,14 @@ module.exports = (sequelize, DataTypes) => {
       unique: true,
       validate: {
         isEmail: true,
-      }},
+      }
+    },
     contraseña: {
       type: DataTypes.STRING,
       allowNull: false,
     },
     fotoPerfil: DataTypes.STRING,
     descripcion: DataTypes.TEXT,
-    //seguidos: {
-    //  type: DataTypes.INTEGER,
-    //  defaultValue: 0,
-    //},
-    //seguidores: {
-    //  type: DataTypes.INTEGER,
-    //  defaultValue: 0,
-    //},
     verificacion: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,
@@ -117,8 +111,11 @@ module.exports = (sequelize, DataTypes) => {
     sequelize,
     modelName: 'Usuario',
   });
+
+  // Hook para ejecutar después de guardar un usuario
   Usuario.afterSave(async (usuario, options) => {
-    await usuario.actualizarSeguidosYSeguidores();
+    // await usuario.actualizarSeguidosYSeguidores();
   });
+
   return Usuario;
 };
