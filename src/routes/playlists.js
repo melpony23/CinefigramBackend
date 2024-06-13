@@ -1,7 +1,7 @@
 const Router = require('koa-router');
 const router = new Router();
 
-const { Playlist } = require('../models/playlist');
+const { Playlist } = require('../models');
 
 // POST '/': CREAR PLAYLIST
 router.post('playlist.create', '/', async (ctx) => {
