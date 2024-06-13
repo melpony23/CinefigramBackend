@@ -29,16 +29,23 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'},
       titulo: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
+        allowNull: false,
       },
       texto: {
-        type: Sequelize.TEXT
+        type: Sequelize.TEXT,
+        allowNull: false,
       },
       likes: {
         type: Sequelize.INTEGER
       },
       calificacion: {
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        validate: {
+          min: 1,
+          max: 5
+        }
       },
       estado: {
         type: Sequelize.STRING
