@@ -29,7 +29,8 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'},
       texto: {
-        type: Sequelize.TEXT
+        type: Sequelize.TEXT,
+        allowNull: false
       },
       likes: {
         type: Sequelize.INTEGER

@@ -97,14 +97,14 @@ module.exports = (sequelize, DataTypes) => {
     },
     fotoPerfil: DataTypes.STRING,
     descripcion: DataTypes.TEXT,
-    seguidos: {
-      type: DataTypes.INTEGER,
-      defaultValue: 0,
-    },
-    seguidores: {
-      type: DataTypes.INTEGER,
-      defaultValue: 0,
-    },
+    //seguidos: {
+    //  type: DataTypes.INTEGER,
+    //  defaultValue: 0,
+    //},
+    //seguidores: {
+    //  type: DataTypes.INTEGER,
+    //  defaultValue: 0,
+    //},
     verificacion: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,

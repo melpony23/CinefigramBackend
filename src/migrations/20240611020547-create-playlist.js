@@ -20,7 +20,8 @@ module.exports = {
         onDelete: 'CASCADE'
       },
       titulo: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
+        allowNull: false
       },
       likes: {
         type: Sequelize.INTEGER
@@ -32,7 +33,8 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       esPublica: {
-        type: Sequelize.BOOLEAN
+        type: Sequelize.BOOLEAN,
+        defaultValue: true,
       },
       createdAt: {
         allowNull: false,
