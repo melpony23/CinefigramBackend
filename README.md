@@ -1,6 +1,10 @@
 # AMIMIR_backend
 Aca se encuentra la documentación para la instalación de la BDD y la API.
 
+## Documentacion API
+La documentacion de la API se encuentra en el siguiente link:
+https://documenter.getpostman.com/view/29194706/2sA3XQghFe#6854c209-06bd-4e69-91a2-33604823e65f
+
 ## Postgres
 Comandos necesarios para inicializar la base de datos con postgres.
 ```
@@ -22,11 +26,12 @@ Una vez creada la base de datos e inicializado psql, se debe crear un archivo `.
 ```
 El archivo `.env` esta en el siguiente formato:
 ```
-DB_USERNAME='amimir'
-DB_PASSWORD='12345678'
-DB_NAME='amimir_db'
-DB_HOST=127.0.0.1
-PORT=3000
+DB_USERNAME= amimir
+DB_PASSWORD= 12345678
+DB_NAME= amimir_db
+DB_HOST= 127.0.0.1
+PORT= 3000
+JWT_SECRET = secreto_jwt_amimir_seguro
 ```
 ## Sequelize
 
