@@ -59,7 +59,7 @@ router.get('playlist.showOne', '/unica/:id', async (ctx) => {
 // GET '/populares'  : MOSTRAR CANT DE PLAYLISTS POPULARES
 router.get('playlist.populares', '/populares', async (ctx) => {
     try {
-        const playlists = await Playlist.findAll({ order: [['likes', 'DESC']] }, { limit: 4 })
+        const playlists = await Playlist.findAll({ limit: 4, order: [['likes', 'DESC']] })
         ctx.status = 200;
         ctx.body = playlists;
     } catch (error) {
