@@ -4,7 +4,7 @@ const db = require('./models');
 
 dotenv.config();
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5432;
 
 db.sequelize
   .authenticate()
