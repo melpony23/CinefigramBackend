@@ -3,6 +3,20 @@ const router = new Router();
 
 const { Pelicula } = require('../models');
 
+
+// POST '/' CREAR PELICULA
+router.post('pelicula.create', '/', async (ctx) => {
+    try {
+        const pelicula = await Pelicula.create(ctx.request.body);
+        ctx.status = 201;
+        ctx.body = pelicula;
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+})
+
+
 // GET '/' MOSTRAR TODAS LAS PELICULAS
 router.get('peliculas.showAll', '/', async (ctx) => {
     try {
@@ -44,6 +58,46 @@ router.get('peliculas.populares', '/populares', async (ctx) => {
     }
 })
 
+// PATCH '/:id' ACTUALIZAR PELICULA
+router.patch('peliculas.update', '/:id', async (ctx) => {
+    try {
+        await Pelicula.update(ctx.request.body, {
+            where: { id: ctx.params.id },
+        });
+
+        const updatedPelicula = await Pelicula.findByPk(ctx.params.id);
+
+        if (updatedPelicula) {
+            ctx.status = 200;
+            ctx.body = updatedPelicula;
+        } else {
+            ctx.status = 404;
+            ctx.body = { error: 'Pelicula not found' };
+        }
+
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+}
+)
+
+// DELETE '/:id' ELIMINAR 
+router.delete('Pelicula.delete', '/:id', async (ctx) => {
+    try {
+        const pelicula = await Pelicula.findByPk(ctx.params.id);
+        if (pelicula) {
+            await pelicula.destroy();
+            ctx.status = 204;
+        } else {
+            ctx.status = 404;
+            ctx.body = { error: 'Pelicula not found' };
+        }
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+})
 
 module.exports = router;
 
