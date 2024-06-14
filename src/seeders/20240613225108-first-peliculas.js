@@ -56,23 +56,8 @@ module.exports = {
     console.log(info_final);
     queryInterface.bulkInsert('Peliculas', info_final, {});
   },
-  /**
-   * 
-   * Add seed commands here.
-   *
-   * Example:
-   * await queryInterface.bulkInsert('People', [{
-   *   name: 'John Doe',
-   *   isBetaMember: false
-   * }], {});
-  */
 
   async down(queryInterface, Sequelize) {
-    /**
-     * Add commands to revert seed here.
-     *
-     * Example:
-     * await queryInterface.bulkDelete('People', null, {});
-     */
+    await queryInterface.bulkDelete('Peliculas', null, {});
   }
 };
