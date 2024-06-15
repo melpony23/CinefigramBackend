@@ -20,9 +20,10 @@ router.use(jwtMiddleware({ secret: process.env.JWT_SECRET }));
 
 // Rutas protegidas
 router.use('/users', users.routes());
-router.use('/scope', scopeProtectedRoutes.routes());
 router.use('/playlists', playlists.routes());
 router.use('/peliculas', peliculas.routes());
+router.use('/scope', scopeProtectedRoutes.routes());
+
 
 module.exports = router;
 
