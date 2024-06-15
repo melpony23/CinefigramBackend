@@ -1,21 +1,25 @@
-const dotenv = require('dotenv');
-const app = require('./app.js');
-const db = require('./models');
+const Koa = require('koa');
+const bodyParser = require('koa-bodyparser');
+const router = require('./routes');
+const Logger = require('koa-logger')
 
-dotenv.config();
+const app = new Koa();
 
-const PORT = process.env.PORT || 10000;
+app.use(Logger());
 
-db.sequelize
-  .authenticate()
-  .then(() => {
-    console.log('Connection to the database has been established successfully.');
-    app.listen(PORT, (err) => {
-      if (err) {
-        return console.error('Failed', err);
-      }
-      console.log(`Listening on port ${PORT}`);
-      return app;
-    });
-  })
-  .catch((err) => console.error('Unable to connect to the database:', err));
+// Middleware
+app.use(bodyParser()); // Middleware para parsear el body de las peticiones
+
+// Rutas
+app.use(router.routes()); // Middleware para manejar las rutas definidas en el router
+app.use(router.allowedMethods()); // Middleware para manejar los métodos HTTP permitidos por las rutas
+
+// Puerto
+const port = process.env.PORT || 3000;
+
+// Servidor
+const server = app.listen(port, () => {
+  console.log(`Servidor corriendo en el puerto ${port}`);
+});
+
+module.exports = server;
