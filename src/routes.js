@@ -12,6 +12,9 @@ dotenv.config();
 // Inicializar el router primero
 const router = new Router();
 
+router.use('/playlists', playlists.routes());
+router.use('/peliculas', peliculas.routes());
+
 // Rutas públicas
 router.use(authRoutes.routes());
 
@@ -21,8 +24,6 @@ router.use(jwtMiddleware({ secret: process.env.JWT_SECRET }));
 // Rutas protegidas
 router.use('/users', users.routes());
 router.use('/scope', scopeProtectedRoutes.routes());
-router.use('/playlists', playlists.routes());
-router.use('/peliculas', peliculas.routes());
 
 module.exports = router;
 
