@@ -7,7 +7,8 @@ const scopeProtectedRoutes = require('./routes/scope.js')
 
 dotenv.config();
 
-const router = new Router();
+const playlists = require('./routes/playlists');
+const peliculas = require('./routes/peliculas');
 
 router.use(authRoutes.routes());
 
@@ -16,8 +17,9 @@ router.use(jwtMiddleware( { secret: process.env.JWT_SECRET} ))
 router.use('/users', users.routes());
 router.use('/scope', scopeProtectedRoutes.routes( ))
 
-router.get('/', async (ctx) => {
-  ctx.body = 'Hello, world!';
-});
+const router = new Router();
+router.use('/playlists', playlists.routes())
+router.use('/peliculas', peliculas.routes())
+
 
 module.exports = router;

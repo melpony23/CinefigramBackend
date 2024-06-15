@@ -1,7 +1,9 @@
 'use strict';
+
 const {
   Model
 } = require('sequelize');
+
 module.exports = (sequelize, DataTypes) => {
   class Pelicula extends Model {
 
@@ -18,6 +20,8 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: 'peliculaId'
       });
     }
+    // METODOS DE INSTANCIA
+    
   }
   Pelicula.init({
     id: {
