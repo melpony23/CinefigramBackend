@@ -49,56 +49,54 @@ router.post("authentication.signup", "/signup", async (ctx) => {
 });
 
 router.post("authentication.login", "/login", async (ctx) => {
-    let user;
-    const authinfo = ctx.request.body;
+    const { username, contraseña } = ctx.request.body;
+
+    if (!username || !contraseña) {
+        ctx.status = 400;
+        ctx.body = 'Usuario y contraseña son requeridos';
+        return;
+    }
+
     try {
-        user = await Usuario.findOne({ where: { username: authinfo.username } });
-    } 
-    catch (error) {
-        ctx.body = error;
-        ctx.status = 400;
-        return
-    }
-    if (!user) {
-        ctx.body = `el usuario '${authinfo.username}' no fue encontrado`;
-        ctx.status = 400;
-        return;
-    }
+        const user = await Usuario.findOne({ where: { username } });
+        if (!user) {
+            ctx.status = 400;
+            ctx.body = `El usuario '${username}' no fue encontrado`;
+            return;
+        }
 
-    const validPassword = await bcrypt.compare(authinfo.contraseña, user.contraseña)
+        const validPassword = await bcrypt.compare(contraseña, user.contraseña);
+        if (!validPassword) {
+            ctx.status = 400;
+            ctx.body = 'Contraseña incorrecta';
+            return;
+        }
 
-    if (validPassword) {
-        ctx.body = {
-            username: authinfo.username,
-            email: authinfo.email,
-            fotoPerfil: authinfo.fotoPerfil,
-            descripcion: authinfo.descripcion 
-        };
+        const expirationSeconds = 1 * 60 * 60 * 24; // 1 día
+        const JWT_PRIVATE_KEY = process.env.JWT_SECRET;
+
+        const token = jwt.sign(
+            { scope: ['user'] },
+            JWT_PRIVATE_KEY,
+            {
+                subject: user.id.toString(),
+                expiresIn: expirationSeconds
+            }
+        );
+
         ctx.status = 200;
-     }else {
-        ctx.body = "contraseña incorrecta";
-        ctx.status = 400;
-        return;
+        ctx.body = {
+            "access_token": token,
+            "token_type": "Bearer",
+            "expires_in": expirationSeconds
+        };
+    } catch (error) {
+        console.error('Error durante el inicio de sesión:', error);
+        ctx.status = 500;
+        ctx.body = 'Error interno del servidor';
     }
+});
 
-    //Aqui creamos el token de autenticacion JWT
-
-    const expirationSeconds = 1 * 60 * 60 * 24; //Dura un dia
-    const JWT_PRIVATE_KEY = process.env.JWT_SECRET;
-    var token = jwt.sign(
-        { scope: ['user'] },
-        JWT_PRIVATE_KEY,
-        { subject: user.id.toString() },
-        { expiresIn: expirationSeconds }
-    );
-
-    ctx.body = {
-        "access token": token,
-        "token_type": "Bearer",
-        "expires_in": expirationSeconds
-    }
-    ctx.status = 200;
-})
 
 
 module.exports = router;
