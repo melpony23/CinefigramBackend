@@ -18,8 +18,8 @@ app.use(koaBody());
 app.use(router.routes());
 
 //middleware personalizado
-app.use((ctx, next) => {
-    ctx.body = 'hola mundo :)'
-});
+//app.use((ctx, next) => {
+//    ctx.body = 'hola mundo :)'
+//});
 
 module.exports = app;
