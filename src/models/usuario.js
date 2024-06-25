@@ -1,5 +1,6 @@
 'use strict';
 const { Model } = require('sequelize');
+const { UsuarioLogros, UsuarioSeguidores } = require('./index');
 
 module.exports = (sequelize, DataTypes) => {
   class Usuario extends Model {
@@ -54,7 +55,7 @@ module.exports = (sequelize, DataTypes) => {
     //   const count = await UsuarioSeguidores.count({ where: { usuarioId: this.id } });
     //   return count;
     // }
-    
+
     // async countSeguidores() {
     //   const { UsuarioSeguidores } = require('./index'); 
     //   const count = await UsuarioSeguidores.count({ where: { seguidorId: this.id } });
@@ -72,6 +73,14 @@ module.exports = (sequelize, DataTypes) => {
     //     await this.save();
     //   }
     // }
+
+    async getLogros() {
+      const usuarioId = this.id;
+      const logros = await UsuarioLogros.findAll({ where: { usuarioId: usuarioId } })
+      return logros;
+
+    }
+
   }
 
   Usuario.init({

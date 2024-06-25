@@ -25,6 +25,8 @@ module.exports = (sequelize, DataTypes) => {
       const totalUsuarios = await sequelize.models.Usuario.count();
       return usuariosConLogro / totalUsuarios;
     }
+    
+
   }
   Logro.init({
     id: {
