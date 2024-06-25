@@ -15,7 +15,7 @@ const router = new Router();
 
 router.use('/playlists', playlists.routes());
 router.use('/peliculas', peliculas.routes());
-router.use('/logros', logros.routes())
+router.use('/logros', logros.routes());
 
 // Rutas públicas
 router.use(authRoutes.routes());
@@ -28,4 +28,3 @@ router.use('/users', users.routes());
 router.use('/scope', scopeProtectedRoutes.routes());
 
 module.exports = router;
-

@@ -1,10 +1,10 @@
 'use strict';
+
 const {
-  Model
+  Model,
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Comentario extends Model {
-
     static associate(models) {
       // ASOCIACIONES
       Comentario.belongsTo(models.Usuario, {
@@ -48,7 +48,7 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: 'Usuarios', 
+        model: 'Usuarios',
         key: 'id',
       },
     },

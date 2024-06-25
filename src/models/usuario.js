@@ -1,4 +1,5 @@
 'use strict';
+
 const { Model } = require('sequelize');
 const { UsuarioLogros, UsuarioSeguidores } = require('./index');
 
@@ -24,40 +25,40 @@ module.exports = (sequelize, DataTypes) => {
       Usuario.belongsToMany(models.Playlist, {
         through: 'PlaylistUsuarios',
         as: 'likedPlaylists',
-        foreignKey: 'usuarioId'
+        foreignKey: 'usuarioId',
       });
 
       Usuario.belongsToMany(models.Logro, {
         through: 'UsuarioLogros',
         as: 'logros',
-        foreignKey: 'usuarioId'
+        foreignKey: 'usuarioId',
       });
 
       Usuario.belongsToMany(models.Usuario, {
         through: 'UsuarioSeguidores',
         as: 'seguidores',
         foreignKey: 'usuarioId',
-        otherKey: 'seguidorId'
+        otherKey: 'seguidorId',
       });
 
       Usuario.belongsToMany(models.Usuario, {
         through: 'UsuarioSeguidores',
         as: 'seguidos',
         foreignKey: 'seguidorId',
-        otherKey: 'usuarioId'
+        otherKey: 'usuarioId',
       });
     }
 
-    //REVISAR ESTOS METODOS QUE DABAN ERROR PARA LOGIN Y REGISTRO DE USUARIOS
+    // REVISAR ESTOS METODOS QUE DABAN ERROR PARA LOGIN Y REGISTRO DE USUARIOS
     // Métodos personalizados que estaban causando errores
     // async countSeguidos() {
-    //   const { UsuarioSeguidores } = require('./index'); 
+    //   const { UsuarioSeguidores } = require('./index');
     //   const count = await UsuarioSeguidores.count({ where: { usuarioId: this.id } });
     //   return count;
     // }
 
     // async countSeguidores() {
-    //   const { UsuarioSeguidores } = require('./index'); 
+    //   const { UsuarioSeguidores } = require('./index');
     //   const count = await UsuarioSeguidores.count({ where: { seguidorId: this.id } });
     //   return count;
     // }
@@ -76,11 +77,9 @@ module.exports = (sequelize, DataTypes) => {
 
     async getLogros() {
       const usuarioId = this.id;
-      const logros = await UsuarioLogros.findAll({ where: { usuarioId: usuarioId } })
+      const logros = await UsuarioLogros.findAll({ where: { usuarioId: usuarioId } });
       return logros;
-
     }
-
   }
 
   Usuario.init({
@@ -100,7 +99,7 @@ module.exports = (sequelize, DataTypes) => {
       unique: true,
       validate: {
         isEmail: true,
-      }
+      },
     },
     contraseña: {
       type: DataTypes.STRING,

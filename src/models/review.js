@@ -1,17 +1,17 @@
 'use strict';
+
 const {
-  Model
+  Model,
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Review extends Model {
-
     static associate(models) {
       // ASOCIACIONES
       Review.hasMany(models.Comentario, {
         foreignKey: 'reviewId',
         as: 'comentarios',
       });
-      
+
       Review.belongsTo(models.Usuario, {
         foreignKey: 'usuarioId',
         as: 'usuario',
@@ -45,35 +45,36 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
       validate: {
         min: 1,
-        max: 5
+        max: 5,
       },
-    dislikes: {
-      type: DataTypes.INTEGER,
-      defaultValue: 0,
-    },
-    estado: DataTypes.STRING,
-    fecha: {
-      type: DataTypes.DATE,
-      defaultValue: DataTypes.NOW,
-    },
-    usuarioId: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: 'Usuarios', 
-        key: 'id',
+      dislikes: {
+        type: DataTypes.INTEGER,
+        defaultValue: 0,
       },
-    },
-    peliculaId: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: 'Peliculas', 
-        key: 'id',
+      estado: DataTypes.STRING,
+      fecha: {
+        type: DataTypes.DATE,
+        defaultValue: DataTypes.NOW,
       },
+      usuarioId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: {
+          model: 'Usuarios',
+          key: 'id',
+        },
+      },
+      peliculaId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: {
+          model: 'Peliculas',
+          key: 'id',
+        },
+      },
+
     },
-    
-  }}, {
+  }, {
     sequelize,
     modelName: 'Review',
   });
