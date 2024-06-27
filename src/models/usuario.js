@@ -1,8 +1,6 @@
 'use strict';
 
 const { Model } = require('sequelize');
-const { UsuarioLogros, UsuarioSeguidores } = require('./index');
-
 module.exports = (sequelize, DataTypes) => {
   class Usuario extends Model {
     static associate(models) {
@@ -75,11 +73,6 @@ module.exports = (sequelize, DataTypes) => {
     //   }
     // }
 
-    async getLogros() {
-      const usuarioId = this.id;
-      const logros = await UsuarioLogros.findAll({ where: { usuarioId: usuarioId } });
-      return logros;
-    }
   }
 
   Usuario.init({

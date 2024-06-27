@@ -44,8 +44,6 @@ router.get('logro.showOne', '/:id', async (ctx) => {
   }
 });
 
-// GET MOSTRAR LOGROS DE UN USUARIO
-// A través de función en modelo usuario
 
 // PATCH '/:id' ACTUALIZAR LOGRO
 router.patch('logro.udpate', '/:id', async (ctx) => {

@@ -15,16 +15,21 @@ module.exports = (sequelize, DataTypes) => {
     }
 
     //  METODOS
-    async countUsuarios() {
-      const { UsuarioLogros } = require('./index');
-      const count = await UsuarioLogros.count({ where: { logroId: this.id } });
-      return count;
-    }
+    // async countUsuarios() {
+    //   const count = await UsuarioLogro.count({ where: { logroId: this.id } });
+    //   return count;
+    // }
 
-    async calcularRareza() {
-      const usuariosConLogro = await this.countUsuarios();
-      const totalUsuarios = await sequelize.models.Usuario.count();
-      return usuariosConLogro / totalUsuarios;
+    // async calcularRareza() {
+    //   const usuariosConLogro = await this.countUsuarios();
+    //   const totalUsuarios = await sequelize.models.Usuario.count();
+    //   console.log(usuariosConLogro);
+    //   return (usuariosConLogro / totalUsuarios);
+
+    // }
+
+    calcularRareza(){
+      return "aa";
     }
   }
   Logro.init({
@@ -48,7 +53,8 @@ module.exports = (sequelize, DataTypes) => {
     rareza: {
       type: DataTypes.VIRTUAL,
       get() {
-        return this.calcularRareza();
+        const rareza = this.calcularRareza();
+        return rareza;
       },
     },
   }, {
