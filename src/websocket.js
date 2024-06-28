@@ -9,7 +9,7 @@ const server = http.createServer(app.callback());
 
 const io = socketIo(server, {
   cors: {
-    origin: 'https://amimir-backend.onrender.com/', // Permite solicitudes desde esta URL
+    origin: '*', // Permite solicitudes desde esta URL
     methods: ['GET', 'POST'],
     credentials: true // Si necesitas enviar cookies o credenciales
   }
