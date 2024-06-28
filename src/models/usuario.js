@@ -45,6 +45,14 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: 'seguidorId',
         otherKey: 'usuarioId'
       });
+
+      Usuario.belongsToMany(models.Chat, {
+        through: models.ChatUsuario,
+        as: 'chats',
+        foreignKey: 'usuarioId',
+        otherKey: 'chatId'
+      });
+      
     }
 
     //REVISAR ESTOS METODOS QUE DABAN ERROR PARA LOGIN Y REGISTRO DE USUARIOS
