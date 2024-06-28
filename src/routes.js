@@ -1,11 +1,13 @@
 const Router = require('koa-router');
-const authRoutes = require('./routes/authentication.js');
-const users = require('./routes/users.js');
+const authRoutes = require('./routes/authentication');
+const users = require('./routes/users');
 const jwtMiddleware = require('koa-jwt');
 const dotenv = require('dotenv');
-const scopeProtectedRoutes = require('./routes/scope.js');
+const scopeProtectedRoutes = require('./routes/scope');
 const playlists = require('./routes/playlists');
 const peliculas = require('./routes/peliculas');
+const chat = require('./routes/chat');
+const message = require('./routes/message'); // Importa las rutas de mensajes
 
 dotenv.config();
 
@@ -23,7 +25,11 @@ router.use(jwtMiddleware({ secret: process.env.JWT_SECRET }));
 
 // Rutas protegidas
 router.use('/users', users.routes());
-router.use('/scope', scopeProtectedRoutes.routes());
+router.use('/scope', scopeProtectedRoutes.routes()); 
+router.use('/chats', chat.routes());
+router.use('/chats/:chatId/messages', message.routes());
+
+// En scope definir la ruta protegida de los admin
 
 module.exports = router;
 
