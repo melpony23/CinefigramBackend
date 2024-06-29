@@ -33,11 +33,13 @@ router.get('user.showByUsername', '/:username', async (ctx) => {
   }
 });
 
+// Obtener logros del usuario
 router.get('user.showLogros', '/:id/logros', async (ctx) => {
   try {
     const logros = await getLogros(ctx.params.id);
     ctx.status = 200;
     ctx.body = logros;
+    console.log("Llamaste a la ruta get logros")
 
   } catch (error) {
     ctx.status = 500;
