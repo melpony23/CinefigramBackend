@@ -1,24 +1,33 @@
 const dotenv = require('dotenv');
+const app = require('./app.js');
 const db = require('./models');
-const { server } = require('./websocket'); // Asegúrate que server incluye configuración de Socket.IO
+const { server: websocketServer } = require('./websocket'); // Importa el servidor WebSocket
 
 dotenv.config();
 
-const HTTP_PORT = process.env.PORT || 10000; // Puerto para el servidor HTTP
+const PORT = process.env.PORT || 10000;
+const WS_PORT = process.env.WS_PORT || 1001; // Puerto para WebSocket
 
 db.sequelize
   .authenticate()
   .then(() => {
     console.log('Connection to the database has been established successfully.');
 
-    // Inicia el servidor HTTP que incluye Socket.IO
-    server.listen(HTTP_PORT, (err) => {
+    app.listen(PORT, (err) => {
       if (err) {
-        return console.error('Failed to start HTTP server', err);
+        return console.error('Failed', err);
       }
-      console.log(`HTTP server listening on port ${HTTP_PORT}`);
+      console.log(`HTTP server listening on port ${PORT}`);
+      return app;
+    });
+
+    // Configuración del servidor WebSocket
+    websocketServer.listen(WS_PORT, (err) => {
+      if (err) {
+        return console.error('Failed to start WebSocket server', err);
+      }
+      console.log(`WebSocket server listening on port ${WS_PORT}`);
     });
 
   })
   .catch((err) => console.error('Unable to connect to the database:', err));
-
