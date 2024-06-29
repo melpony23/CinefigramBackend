@@ -1,4 +1,5 @@
 'use strict';
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
@@ -7,7 +8,7 @@ module.exports = {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
       },
       username: {
         type: Sequelize.STRING,
@@ -18,17 +19,17 @@ module.exports = {
         allowNull: false,
         validate: {
           isEmail: true,
-        }
+        },
       },
       contraseña: {
         type: Sequelize.STRING,
         allowNull: false,
       },
       fotoPerfil: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
       },
       descripcion: {
-        type: Sequelize.TEXT
+        type: Sequelize.TEXT,
       },
       verificacion: {
         type: Sequelize.BOOLEAN,
@@ -40,15 +41,15 @@ module.exports = {
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
-      }
+        type: Sequelize.DATE,
+      },
     });
   },
   async down(queryInterface, Sequelize) {
     await queryInterface.dropTable('Usuarios');
-  }
+  },
 };

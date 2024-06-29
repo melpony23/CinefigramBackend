@@ -1,29 +1,35 @@
 'use strict';
+
 const {
-  Model
+  Model,
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Logro extends Model {
-
     static associate(models) {
       // ASOCIACIONES
       Logro.belongsToMany(models.Usuario, {
         through: 'UsuarioLogros',
         as: 'usuarios',
-        foreignKey: 'logroId'
+        foreignKey: 'logroId',
       });
     }
-    //  METODOS
-    async countUsuarios() {
-      const { UsuarioLogros } = require('./index'); 
-      const count = await UsuarioLogros.count({ where: { logroId: this.id } });
-      return count;
-    }
 
-    async calcularRareza() {
-      const usuariosConLogro = await this.countUsuarios();
-      const totalUsuarios = await sequelize.models.Usuario.count();
-      return usuariosConLogro / totalUsuarios;
+    //  METODOS
+    // async countUsuarios() {
+    //   const count = await UsuarioLogro.count({ where: { logroId: this.id } });
+    //   return count;
+    // }
+
+    // async calcularRareza() {
+    //   const usuariosConLogro = await this.countUsuarios();
+    //   const totalUsuarios = await sequelize.models.Usuario.count();
+    //   console.log(usuariosConLogro);
+    //   return (usuariosConLogro / totalUsuarios);
+
+    // }
+
+    calcularRareza(){
+      return "aa";
     }
   }
   Logro.init({
@@ -45,11 +51,12 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
     },
     rareza: {
-      type: DataTypes.VIRTUAL, 
+      type: DataTypes.VIRTUAL,
       get() {
-        return this.calcularRareza();
-      }
-    }
+        const rareza = this.calcularRareza();
+        return rareza;
+      },
+    },
   }, {
     sequelize,
     modelName: 'Logro',

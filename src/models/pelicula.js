@@ -1,14 +1,13 @@
 'use strict';
 
 const {
-  Model
+  Model,
 } = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
   class Pelicula extends Model {
-
     static associate(models) {
-      //ASOCIACIONES
+      // ASOCIACIONES
       Pelicula.hasMany(models.Review, {
         foreignKey: 'peliculaId',
         as: 'reviews',
@@ -17,11 +16,10 @@ module.exports = (sequelize, DataTypes) => {
       Pelicula.belongsToMany(models.Playlist, {
         through: 'PlaylistPeliculas',
         as: 'playlists',
-        foreignKey: 'peliculaId'
+        foreignKey: 'peliculaId',
       });
     }
     // METODOS DE INSTANCIA
-    
   }
   Pelicula.init({
     id: {
