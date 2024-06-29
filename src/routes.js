@@ -10,6 +10,8 @@ const reviews = require('./routes/review');
 const usersPublic = require('./routes/finduserpublic');
 const comments =require('./routes/comments.js')
 const logros = require('./routes/logros.js');
+const chat = require('./routes/chat');
+const message = require('./routes/message'); // Importa las rutas de mensajes
 
 dotenv.config();
 
@@ -32,5 +34,7 @@ router.use(jwtMiddleware({ secret: process.env.JWT_SECRET }));
 // Rutas protegidas
 router.use('/users', users.routes());
 router.use('/scope', scopeProtectedRoutes.routes());
+router.use('/chats', chat.routes());
+router.use('/chats/:chatId/messages', message.routes());
 
 module.exports = router;
