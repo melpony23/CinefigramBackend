@@ -1,6 +1,6 @@
 const Router = require('koa-router');
 const router = new Router();
-
+const { Op } = require('sequelize');
 const { Pelicula } = require('../models');
 
 
@@ -99,5 +99,32 @@ router.delete('Pelicula.delete', '/:id', async (ctx) => {
     }
 })
 
-module.exports = router;
+// GET '/search' BUSCAR PELICULAS POR TITULO
+router.get('peliculas.search', '/search', async (ctx) => {
+    const { search } = ctx.query;
 
+    try {
+        if (!search) {
+            ctx.status = 400;
+            ctx.body = { error: 'Parámetro de búsqueda "search" requerido' };
+            return;
+        }
+
+        // Ajustar la búsqueda para utilizar la columna "titulo"
+        const peliculas = await Pelicula.findAll({
+            where: {
+                titulo: {
+                    [Op.iLike]: `%${search}%`
+                }
+            }
+        });
+
+        ctx.status = 200;
+        ctx.body = peliculas;
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+});
+
+module.exports = router;
