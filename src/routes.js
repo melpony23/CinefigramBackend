@@ -8,6 +8,7 @@ const playlists = require('./routes/playlists');
 const peliculas = require('./routes/peliculas');
 const reviews = require('./routes/review');
 const usersPublic = require('./routes/finduserpublic');
+const comments =require('./routes/comments.js')
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ router.use('/playlists', playlists.routes());
 router.use('/peliculas', peliculas.routes());
 router.use('/reviews', reviews.routes());
 router.use('/userPublic', usersPublic.routes());
+router.use('/comments', comments.routes());
 
 // Rutas públicas
 router.use(authRoutes.routes());

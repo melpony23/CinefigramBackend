@@ -7,8 +7,7 @@ const { Review } = require('../models');
 // POST '/' CREAR Review
 router.post('review.create', '/', async (ctx) => {
     try {
-        const { titulo, texto, calificacion, estado, fecha, peliculaId, usuarioId } = ctx.request.body;
-        const review = await Review.create({ titulo, texto, calificacion, estado, fecha, peliculaId, usuarioId });
+        const review = await Review.create(ctx.request.body);
         ctx.status = 201;
         ctx.body = review;
     } catch (error) {
