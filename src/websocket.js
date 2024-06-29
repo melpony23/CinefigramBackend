@@ -8,7 +8,6 @@ const server = http.createServer(app.callback());
 
 const io = socketIo(server, {
   cors: {
-    path: '/ws', // Ruta específica para el WebSocket
     origin: '*', // Ajusta según tu dominio de frontend en Netlify
     methods: ['GET', 'POST'],
     credentials: true // Si necesitas enviar cookies o credenciales
