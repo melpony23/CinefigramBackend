@@ -9,7 +9,8 @@ const server = http.createServer(app.callback());
 const io = socketIo(server, {
   cors: {
     origin: '*', // Ajusta según tu dominio de frontend en Netlify
-    methods: ['GET', 'POST'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'], // Cabeceras permitidas
     credentials: true // Si necesitas enviar cookies o credenciales
   }
 });
