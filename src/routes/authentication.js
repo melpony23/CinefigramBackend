@@ -1,18 +1,10 @@
 const Router = require('koa-router');
-var jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken');
 const { Usuario } = require('../models');
 const dotenv = require('dotenv');
 const bcrypt = require('bcrypt');
 
 const router = new Router();
-
-// {
-//     "username: username",
-//     "contraseña: 12345",
-//     "mail: micorreo@uc.cl"
-//     "fotoPerfil: https://st2.depositphotos.com/6840962/10388/i/450/depositphotos_103880126-stock-illustration-moscow-russia-march-23-2015.jpg"
-//     "descripcion: hola"
-// }
 
 router.post("authentication.signup", "/signup", async (ctx) => {
     const authinfo = ctx.request.body;
@@ -32,7 +24,9 @@ router.post("authentication.signup", "/signup", async (ctx) => {
             contraseña: hashPassword,
             email: authinfo.email,
             fotoPerfil: authinfo.fotoPerfil,
-            descripcion: authinfo.descripcion
+            descripcion: authinfo.descripcion,
+            verificacion: authinfo.verificacion, 
+            esAdmin: authinfo.esAdmin 
         });
 
         ctx.body = {
@@ -75,8 +69,16 @@ router.post("authentication.login", "/login", async (ctx) => {
         const expirationSeconds = 1 * 60 * 60 * 24; // 1 día
         const JWT_PRIVATE_KEY = process.env.JWT_SECRET;
 
+        // Definir el scope inicial como 'user'
+        let scope = ['user'];
+
+        // Si el usuario es administrador, agregar 'admin' al scope
+        if (user.esAdmin) {
+            scope.push('admin');
+        }
+
         const token = jwt.sign(
-            { scope: ['user'] },
+            { scope: scope },
             JWT_PRIVATE_KEY,
             {
                 subject: user.id.toString(),
@@ -96,7 +98,5 @@ router.post("authentication.login", "/login", async (ctx) => {
         ctx.body = 'Error interno del servidor';
     }
 });
-
-
 
 module.exports = router;
