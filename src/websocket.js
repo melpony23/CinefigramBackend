@@ -8,6 +8,7 @@ const app = new Koa();
 const server = http.createServer(app.callback()); 
 
 const io = socketIo(server, {
+  path: '/socket.io', // Asegúrate de que este path coincida con el cliente
   cors: {
     origin: '*', // Permite solicitudes desde esta URL
     methods: ['GET', 'POST'],
