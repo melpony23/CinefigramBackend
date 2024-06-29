@@ -6,6 +6,8 @@ const dotenv = require('dotenv');
 const scopeProtectedRoutes = require('./routes/scope.js');
 const playlists = require('./routes/playlists');
 const peliculas = require('./routes/peliculas');
+const reviews = require('./routes/review');
+const usersPublic = require('./routes/finduserpublic');
 
 dotenv.config();
 
@@ -14,6 +16,8 @@ const router = new Router();
 
 router.use('/playlists', playlists.routes());
 router.use('/peliculas', peliculas.routes());
+router.use('/reviews', reviews.routes());
+router.use('/userPublic', usersPublic.routes());
 
 // Rutas públicas
 router.use(authRoutes.routes());
