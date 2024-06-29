@@ -1,10 +1,8 @@
-const Koa = require('koa');
 const http = require('http');
 const socketIo = require('socket.io');
 const { Message } = require('./models'); // Asegúrate de importar el modelo Message
 
-const app = new Koa();
-const server = http.createServer(app.callback());
+const server = http.createServer();
 
 const io = socketIo(server, {
   cors: {

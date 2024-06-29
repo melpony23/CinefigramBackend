@@ -1,7 +1,7 @@
 const dotenv = require('dotenv');
-const app = require('./app.js');
-const db = require('./models');
-const { server } = require('./websocket'); // Importa el servidor WebSocket
+const app = require('./app'); // Archivo principal de configuración de Koa
+const db = require('./models'); // Archivo de configuración de la base de datos
+const { server } = require('./websocket'); // Archivo de configuración de WebSocket
 
 dotenv.config();
 
@@ -31,4 +31,3 @@ db.sequelize
 
   })
   .catch((err) => console.error('Unable to connect to the database:', err));
-
