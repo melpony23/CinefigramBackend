@@ -9,8 +9,13 @@ const app = new Koa();
 
 app.context.orm = orm;
 
-// cors para poder hacer peticiones desde el frontend
-app.use(cors());
+// Configuración básica de CORS para permitir acceso desde todos los dominios (o ajusta según necesites)
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'], // Métodos HTTP permitidos
+    allowedHeaders: ['Content-Type', 'Authorization'], // Cabeceras permitidas
+    credentials: true, // Habilita el intercambio de credenciales (cookies, tokens, etc.)
+  }));
 
 app.use(KoaLogger());
 app.use(koaBody());
