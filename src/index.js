@@ -6,7 +6,7 @@ const { server: websocketServer } = require('./websocket'); // Importa el servid
 dotenv.config();
 
 const HTTP_PORT = process.env.PORT || 10000; // Puerto para el servidor HTTP
-const WS_PORT = 10000; // Puerto para el servidor WebSocket
+const WS_PORT = process.env.WS_PORT || 10001; // Puerto para el servidor WebSocket
 
 db.sequelize
   .authenticate()
@@ -31,3 +31,4 @@ db.sequelize
 
   })
   .catch((err) => console.error('Unable to connect to the database:', err));
+
