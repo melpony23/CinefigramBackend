@@ -33,7 +33,7 @@ io.on('connection', (socket) => {
       });
 
       // Emitir el mensaje a todos los clientes en la misma sala
-      io.to(data.chatId).emit('message', {
+        socket.emit('message', {
         id: newMessage.id,
         contenido: newMessage.contenido,
         usuarioId: newMessage.usuarioId,
