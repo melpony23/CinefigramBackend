@@ -1,7 +1,8 @@
 const Router = require('koa-router');
 const router = new Router();
+const getPeliculas = require('../controllers/getPeliculasByListaId');
 
-const { Playlist } = require('../models');
+const { Playlist, Usuario } = require('../models');
 
 // POST '/': CREAR PLAYLIST
 router.post('playlist.create', '/', async (ctx) => {
@@ -106,5 +107,55 @@ router.delete('playlist.delete', '/:id', async (ctx) => {
     ctx.body = { error: error.message };
   }
 });
+
+// Obtener las peliculas de una playlist
+router.get('playlist.getPeliculas', '/:id/peliculas', async (ctx) => {
+  try {
+    const peliculas = await getPeliculas(ctx.params.id);
+    ctx.status = 200;
+    ctx.body = peliculas;
+    console.log("Llamaste a la ruta get peliculas");
+  } catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+})
+
+// Obtener las imagenes de las peliculas de una playlist
+router.get('playlist.getImagen', '/:id/imagen', async (ctx) => {
+  try {
+    const lista_peliculas = await getPeliculas(ctx.params.id);
+    const imagenes = lista_peliculas.map(pelicula => pelicula.imagen)
+    ctx.status = 200;
+    ctx.body = imagenes;
+    console.log("Llamaste a la ruta get imagenes");
+  } catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+})
+
+// Obtener el usuario creador de la playlist
+router.get('playlist.getAutor', '/:id/autor', async (ctx) => {
+  try {
+    const playlist = await Playlist.findByPk(ctx.params.id);
+    if (playlist) {
+      console.log("llamaste a la ruta get autor")
+      const autorid = playlist.getDataValue('usuarioId');
+      const autor = await Usuario.findByPk(autorid);
+      const autor_nombre = autor.getDataValue('username');
+      ctx.status = 200;
+      ctx.body = autor_nombre;
+
+    } else {
+      ctx.status = 404;
+      ctx.body = { error: 'Playlist nos found' };
+    }
+
+  } catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+})
 
 module.exports = router;
