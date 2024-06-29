@@ -1,4 +1,5 @@
 'use strict';
+
 const axios = require('axios');
 
 function adult(adulto) {
@@ -10,7 +11,7 @@ function adult(adulto) {
 }
 
 function ajustar_info(bulk_info) {
-  const peliculas = []
+  const peliculas = [];
   for (const elem of bulk_info) {
     const pelicula = {
       id: elem.id,
@@ -24,8 +25,8 @@ function ajustar_info(bulk_info) {
       cast: '',
       clasificacion: adult(elem.adult),
       createdAt: new Date(),
-      updatedAt: new Date()
-    }
+      updatedAt: new Date(),
+    };
     peliculas.push(pelicula);
   }
   return peliculas;
@@ -34,13 +35,12 @@ function ajustar_info(bulk_info) {
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-
     const instancia_axios = axios.create({
       headers: {
         accept: 'application/json',
-        Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMzllNzk0ZDY3NTQ5MDM3MzVkNGZjNjdmZDNlZDRhMSIsInN1YiI6IjY2NmIzOWYyN2QzOTFlMDBiNTcwYWNkYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.ebupYoPNS4naJtD6VhGatzKhlq0V7ER350Whacpy3YQ'
-      }
-    })
+        Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMzllNzk0ZDY3NTQ5MDM3MzVkNGZjNjdmZDNlZDRhMSIsInN1YiI6IjY2NmIzOWYyN2QzOTFlMDBiNTcwYWNkYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.ebupYoPNS4naJtD6VhGatzKhlq0V7ER350Whacpy3YQ',
+      },
+    });
 
     const info_total = [];
     for (let i = 1; i < 4; i++) {
@@ -52,12 +52,12 @@ module.exports = {
         })
         .catch(error => console.error(error));
     }
-    const info_final = info_total.flat()
+    const info_final = info_total.flat();
     console.log(info_final);
     queryInterface.bulkInsert('Peliculas', info_final, {});
   },
 
   async down(queryInterface, Sequelize) {
     await queryInterface.bulkDelete('Peliculas', null, {});
-  }
+  },
 };

@@ -1,10 +1,10 @@
 'use strict';
+
 const {
-  Model
+  Model,
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Playlist extends Model {
-
     static associate(models) {
       // ASOCIACIONES
       Playlist.belongsTo(models.Usuario, {
@@ -15,13 +15,13 @@ module.exports = (sequelize, DataTypes) => {
       Playlist.belongsToMany(models.Usuario, {
         through: 'PlaylistUsuarios',
         as: 'likedUsers',
-        foreignKey: 'playlistId'
+        foreignKey: 'playlistId',
       });
 
       Playlist.belongsToMany(models.Pelicula, {
         through: 'PlaylistPeliculas',
         as: 'peliculas',
-        foreignKey: 'playlistId'
+        foreignKey: 'playlistId',
       });
     }
   }
@@ -54,8 +54,8 @@ module.exports = (sequelize, DataTypes) => {
       references: {
         model: 'Usuarios',
         key: 'id',
-      }
-    }
+      },
+    },
   }, {
     sequelize,
     modelName: 'Playlist',

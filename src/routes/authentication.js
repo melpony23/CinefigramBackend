@@ -40,16 +40,39 @@ router.post("authentication.signup", "/signup", async (ctx) => {
         ctx.body = error.message || 'Error al crear usuario';
         ctx.status = 400;
     }
+
+    const saltRounds = 10;
+    const hashPassword = await bcrypt.hash(authinfo.contraseña, saltRounds);
+
+    user = await Usuario.create({
+      username: authinfo.username,
+      contraseña: hashPassword,
+      email: authinfo.email,
+      fotoPerfil: authinfo.fotoPerfil,
+      descripcion: authinfo.descripcion,
+    });
+
+    ctx.body = {
+      username: user.username,
+      email: user.email,
+    };
+
+    ctx.status = 201;
+  } catch (error) {
+    console.error('Error al crear usuario:', error);
+    ctx.body = error.message || 'Error al crear usuario';
+    ctx.status = 400;
+  }
 });
 
-router.post("authentication.login", "/login", async (ctx) => {
-    const { username, contraseña } = ctx.request.body;
+router.post('authentication.login', '/login', async (ctx) => {
+  const { username, contraseña } = ctx.request.body;
 
-    if (!username || !contraseña) {
-        ctx.status = 400;
-        ctx.body = 'Usuario y contraseña son requeridos';
-        return;
-    }
+  if (!username || !contraseña) {
+    ctx.status = 400;
+    ctx.body = 'Usuario y contraseña son requeridos';
+    return;
+  }
 
     try {
         const user = await Usuario.findOne({ where: { username } });

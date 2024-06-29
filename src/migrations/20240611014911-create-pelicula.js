@@ -1,4 +1,5 @@
 'use strict';
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
@@ -7,46 +8,46 @@ module.exports = {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
       },
       titulo: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
       },
       imagen: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
       },
       sinopsis: {
-        type: Sequelize.TEXT
+        type: Sequelize.TEXT,
       },
       fechaEstreno: {
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
       },
       ranking: {
-        type: Sequelize.FLOAT
+        type: Sequelize.FLOAT,
       },
       genero: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
       },
       director: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
       },
       cast: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
       },
       clasificacion: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
-      }
+        type: Sequelize.DATE,
+      },
     });
   },
   async down(queryInterface, Sequelize) {
     await queryInterface.dropTable('Peliculas');
-  }
+  },
 };
