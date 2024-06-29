@@ -1,10 +1,10 @@
 'use strict';
+
 const {
-  Model
+  Model,
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Comentario extends Model {
-
     static associate(models) {
       // ASOCIACIONES
       Comentario.belongsTo(models.Usuario, {

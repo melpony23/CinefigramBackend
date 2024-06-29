@@ -9,6 +9,7 @@ const peliculas = require('./routes/peliculas');
 const reviews = require('./routes/review');
 const usersPublic = require('./routes/finduserpublic');
 const comments =require('./routes/comments.js')
+const logros = require('./routes/logros.js');
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ router.use('/peliculas', peliculas.routes());
 router.use('/reviews', reviews.routes());
 router.use('/userPublic', usersPublic.routes());
 router.use('/comments', comments.routes());
+router.use('/logros', logros.routes());
 
 // Rutas públicas
 router.use(authRoutes.routes());
@@ -32,4 +34,3 @@ router.use('/users', users.routes());
 router.use('/scope', scopeProtectedRoutes.routes());
 
 module.exports = router;
-

@@ -1,4 +1,5 @@
 'use strict';
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
@@ -7,30 +8,30 @@ module.exports = {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
       },
       usuarioId: {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
           model: 'Usuarios',
-          key: 'id'
+          key: 'id',
         },
         onUpdate: 'CASCADE',
-        onDelete: 'CASCADE'
+        onDelete: 'CASCADE',
       },
       titulo: {
         type: Sequelize.STRING,
-        allowNull: false
+        allowNull: false,
       },
       likes: {
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
       },
       descripcion: {
-        type: Sequelize.TEXT
+        type: Sequelize.TEXT,
       },
       dislikes: {
-        type: Sequelize.INTEGER
+        type: Sequelize.INTEGER,
       },
       esPublica: {
         type: Sequelize.BOOLEAN,
@@ -38,15 +39,15 @@ module.exports = {
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
-      }
+        type: Sequelize.DATE,
+      },
     });
   },
   async down(queryInterface, Sequelize) {
     await queryInterface.dropTable('Playlists');
-  }
+  },
 };
