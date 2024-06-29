@@ -2,14 +2,15 @@
 const Koa = require('koa');
 const http = require('http');
 const socketIo = require('socket.io');
-const { Message } = require('./models'); // Asegúrate de importar el modelo Message
+const { Message } = require('./models');
 
 const app = new Koa();
-const server = http.createServer(app.callback()); 
+const server = http.createServer(app.callback()); // Combina el servidor HTTP y WebSocket
 
 const io = socketIo(server, {
+  path: '/socket.io', // Asegúrate de que este path coincida con el cliente
   cors: {
-    origin: '*', // Permite solicitudes desde esta URL
+    origin: '*', // Permite solicitudes desde cualquier origen
     methods: ['GET', 'POST'],
     credentials: true // Si necesitas enviar cookies o credenciales
   }
@@ -23,10 +24,8 @@ io.on('connection', (socket) => {
     console.log(`Usuario ${socket.id} se unió a la sala ${roomId}`);
   });
 
-    // En tu controlador de mensajes o en el manejo de eventos de Socket.io
   socket.on('sendMessage', async (data) => {
     try {
-      // Guardar el mensaje en la base de datos usando el modelo Sequelize
       const newMessage = await Message.create({
         contenido: data.contenido,
         usuarioId: data.usuarioId,
@@ -34,18 +33,17 @@ io.on('connection', (socket) => {
       });
 
       // Emitir el mensaje a todos los clientes en la sala
-        socket.emit('message', {
+      io.to(data.chatId).emit('message', {
         id: newMessage.id,
         contenido: newMessage.contenido,
         usuarioId: newMessage.usuarioId,
         chatId: newMessage.chatId,
-        timestamp: newMessage.timestamp,
+        timestamp: newMessage.createdAt,
       });
 
       console.log('Nuevo mensaje guardado y emitido:', newMessage);
     } catch (error) {
       console.error('Error al guardar el mensaje:', error);
-      // Maneja el error según sea necesario (por ejemplo, enviar un mensaje de error al cliente)
     }
   });
 
@@ -58,3 +56,4 @@ module.exports = {
   server,
   io
 };
+
