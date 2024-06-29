@@ -1,23 +1,32 @@
-// index.js
 const dotenv = require('dotenv');
 const app = require('./app.js');
 const db = require('./models');
-const { server: websocketServer } = require('./websocket'); // Importa el servidor combinado HTTP/WebSocket
+const { server: websocketServer } = require('./websocket'); // Importa el servidor WebSocket
 
 dotenv.config();
 
-const PORT = process.env.PORT || 10000; // Usa el puerto proporcionado por OnRender o un puerto por defecto
+const PORT = process.env.PORT || 10000;
+const WS_PORT = process.env.WS_PORT || 3000; // Puerto para WebSocket
 
 db.sequelize
   .authenticate()
   .then(() => {
     console.log('Connection to the database has been established successfully.');
 
-    websocketServer.listen(PORT, (err) => { // Usa websocketServer para manejar tanto HTTP como WebSocket
+    app.listen(PORT, (err) => {
       if (err) {
-        return console.error('Failed to start server', err);
+        return console.error('Failed', err);
       }
-      console.log(`Server (HTTP and WebSocket) listening on port ${PORT}`);
+      console.log(`HTTP server listening on port ${PORT}`);
+      return app;
+    });
+
+    // Configuración del servidor WebSocket
+    websocketServer.listen(WS_PORT, (err) => {
+      if (err) {
+        return console.error('Failed to start WebSocket server', err);
+      }
+      console.log(`WebSocket server listening on port ${WS_PORT}`);
     });
 
   })
