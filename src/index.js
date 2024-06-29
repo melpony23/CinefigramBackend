@@ -6,7 +6,7 @@ const { server: websocketServer } = require('./websocket'); // Importa el servid
 
 dotenv.config();
 
-const PORT = process.env.PORT || 3000; // Usa el puerto proporcionado por OnRender o un puerto por defecto
+const PORT = process.env.PORT || 10000; // Usa el puerto proporcionado por OnRender o un puerto por defecto
 
 db.sequelize
   .authenticate()
