@@ -1,12 +1,15 @@
+// websocket.js
 const http = require('http');
 const socketIo = require('socket.io');
 const { Message } = require('./models'); // Asegúrate de importar el modelo Message
+const app = require('./app'); // Asegúrate de importar tu aplicación Koa
 
-const server = http.createServer();
+// Crear el servidor HTTP que también manejará las conexiones WebSocket
+const server = http.createServer(app.callback());
 
 const io = socketIo(server, {
   cors: {
-    origin: '*', // Ajusta según tu dominio de frontend en Netlify
+    origin: '*', // Ajusta según tu dominio de frontend
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'], // Cabeceras permitidas
     credentials: true // Si necesitas enviar cookies o credenciales
@@ -29,12 +32,13 @@ io.on('connection', (socket) => {
         chatId: data.chatId,
       });
 
-      socket.emit('message', {
+      // Emitir el mensaje a todos los clientes en la misma sala
+      io.to(data.chatId).emit('message', {
         id: newMessage.id,
         contenido: newMessage.contenido,
         usuarioId: newMessage.usuarioId,
         chatId: newMessage.chatId,
-        timestamp: newMessage.timestamp,
+        timestamp: newMessage.createdAt,
       });
 
       console.log('Nuevo mensaje guardado y emitido:', newMessage);
@@ -48,7 +52,4 @@ io.on('connection', (socket) => {
   });
 });
 
-module.exports = {
-  server,
-  io
-};
+module.exports = { server, io };
