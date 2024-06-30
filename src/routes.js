@@ -12,6 +12,7 @@ const comments =require('./routes/comments.js')
 const logros = require('./routes/logros.js');
 const chat = require('./routes/chat');
 const message = require('./routes/message'); // Importa las rutas de mensajes
+const playlistpelicula = require('./routes/playlistPelicula.js');
 
 dotenv.config();
 
@@ -24,6 +25,7 @@ router.use('/reviews', reviews.routes());
 router.use('/userPublic', usersPublic.routes());
 router.use('/comments', comments.routes());
 router.use('/logros', logros.routes());
+router.use('/playlistpeliculas', playlistpelicula.routes());
 
 // Rutas públicas
 router.use(authRoutes.routes());
