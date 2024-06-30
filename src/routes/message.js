@@ -13,10 +13,10 @@ router.get('/', async (ctx) => {
         {
           model: Usuario,
           as: 'usuario',
-          attributes: ['id', 'username']
-        }
+          attributes: ['id', 'username'],
+        },
       ],
-      order: [['timestamp', 'ASC']]
+      order: [['timestamp', 'ASC']],
     });
     ctx.body = messages;
   } catch (err) {
@@ -44,7 +44,7 @@ router.get('/:id', async (ctx) => {
 
   try {
     const message = await Message.findByPk(id, {
-      include: [{ model: Usuario, attributes: ['id', 'username'] }] // Incluir información del usuario que envió el mensaje
+      include: [{ model: Usuario, attributes: ['id', 'username'] }], // Incluir información del usuario que envió el mensaje
     });
 
     if (!message) {

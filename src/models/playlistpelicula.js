@@ -1,6 +1,7 @@
 'use strict';
+
 const {
-  Model
+  Model,
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class PlaylistPelicula extends Model {
@@ -12,8 +13,7 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       PlaylistPelicula.belongsTo(models.Playlist, { foreignKey: 'playlistId' });
-      PlaylistPelicula.belongsTo(models.Pelicula, { foreignKey: 'peliculaId' }
-      )
+      PlaylistPelicula.belongsTo(models.Pelicula, { foreignKey: 'peliculaId' });
     }
   }
   PlaylistPelicula.init({
@@ -37,7 +37,7 @@ module.exports = (sequelize, DataTypes) => {
         model: 'Pelicula',
         key: 'id',
       },
-    }
+    },
   }, {
     sequelize,
     modelName: 'PlaylistPelicula',

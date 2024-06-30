@@ -12,8 +12,8 @@ const io = socketIo(server, {
     origin: '*', // Ajusta según tu dominio de frontend
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'], // Cabeceras permitidas
-    credentials: true // Si necesitas enviar cookies o credenciales
-  }
+    credentials: true, // Si necesitas enviar cookies o credenciales
+  },
 });
 
 io.on('connection', (socket) => {
@@ -33,7 +33,7 @@ io.on('connection', (socket) => {
       });
 
       // Emitir el mensaje a todos los clientes en la misma sala
-        socket.emit('message', {
+      socket.emit('message', {
         id: newMessage.id,
         contenido: newMessage.contenido,
         usuarioId: newMessage.usuarioId,

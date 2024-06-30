@@ -1,6 +1,6 @@
 const { Usuario } = require('../models');
 const Router = require('koa-router');
-const getLogros = require('../controllers/getLogrosByUsuarioId')
+const getLogros = require('../controllers/getLogrosByUsuarioId');
 
 const router = new Router();
 
@@ -39,13 +39,12 @@ router.get('user.showLogros', '/:id/logros', async (ctx) => {
     const logros = await getLogros(ctx.params.id);
     ctx.status = 200;
     ctx.body = logros;
-    console.log("Llamaste a la ruta get logros")
-
+    console.log('Llamaste a la ruta get logros');
   } catch (error) {
     ctx.status = 500;
     ctx.body = { error: error.message };
   }
-})
+});
 
 // Actualizar información de usuario ayuda chat GPT
 router.put('user.update', '/:username', async (ctx) => {

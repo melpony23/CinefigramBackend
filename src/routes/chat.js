@@ -5,38 +5,38 @@ const { Chat, Usuario, ChatUsuario } = require('../models'); // Importa tus mode
 
 // GET /api/chats - Obtener todos los chats (donde el usuario es participante o no)
 router.get('/', async (ctx) => {
-    const { usuarioId } = ctx.query;
-  
-    try {
-      let chats;
-      if (usuarioId) {
-        chats = await Chat.findAll({
-          include: [{
-            model: Usuario,
-            as: 'participantes',
-            attributes: ['id', 'username'],
-            through: {
-              model: ChatUsuario,
-              where: { usuarioId: usuarioId }
-            }
-          }]
-        });
-      } else {
-        chats = await Chat.findAll({
-          include: [{ model: Usuario, as: 'participantes', attributes: ['id', 'username'] }]
-        });
-      }
-  
-      console.log(chats.toString()); // Imprime la consulta SQL generada
-  
-      ctx.body = chats;
-    } catch (err) {
-      ctx.status = 500;
-      ctx.body = { error: 'Error al obtener los chats' };
-      console.error('Error al obtener los chats:', err);
+  const { usuarioId } = ctx.query;
+
+  try {
+    let chats;
+    if (usuarioId) {
+      chats = await Chat.findAll({
+        include: [{
+          model: Usuario,
+          as: 'participantes',
+          attributes: ['id', 'username'],
+          through: {
+            model: ChatUsuario,
+            where: { usuarioId: usuarioId },
+          },
+        }],
+      });
+    } else {
+      chats = await Chat.findAll({
+        include: [{ model: Usuario, as: 'participantes', attributes: ['id', 'username'] }],
+      });
     }
-  });
-  
+
+    console.log(chats.toString()); // Imprime la consulta SQL generada
+
+    ctx.body = chats;
+  } catch (err) {
+    ctx.status = 500;
+    ctx.body = { error: 'Error al obtener los chats' };
+    console.error('Error al obtener los chats:', err);
+  }
+});
+
 // POST /api/chats - Crear un nuevo chat
 router.post('/', async (ctx) => {
   const { nombre, descripcion, participantes } = ctx.request.body;
@@ -62,7 +62,7 @@ router.get('/:id', async (ctx) => {
 
   try {
     const chat = await Chat.findByPk(id, {
-      include: [{ model: Usuario, as: 'participantes', attributes: ['id', 'username'] }]
+      include: [{ model: Usuario, as: 'participantes', attributes: ['id', 'username'] }],
     });
 
     if (!chat) {

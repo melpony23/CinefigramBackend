@@ -50,9 +50,8 @@ module.exports = (sequelize, DataTypes) => {
         through: models.ChatUsuario,
         as: 'chats',
         foreignKey: 'usuarioId',
-        otherKey: 'chatId'
+        otherKey: 'chatId',
       });
-      
     }
 
     // REVISAR ESTOS METODOS QUE DABAN ERROR PARA LOGIN Y REGISTRO DE USUARIOS
@@ -80,7 +79,6 @@ module.exports = (sequelize, DataTypes) => {
     //     await this.save();
     //   }
     // }
-
   }
 
   Usuario.init({

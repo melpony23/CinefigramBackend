@@ -1,4 +1,5 @@
 'use strict';
+
 const { Model } = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
@@ -6,12 +7,12 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       Message.belongsTo(models.Usuario, {
         foreignKey: 'usuarioId',
-        as: 'usuario'
+        as: 'usuario',
       });
 
       Message.belongsTo(models.Chat, {
         foreignKey: 'chatId',
-        as: 'chat'
+        as: 'chat',
       });
     }
   }

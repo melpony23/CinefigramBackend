@@ -9,7 +9,7 @@ router.post('playlist.create', '/', async (ctx) => {
   try {
     const playlist = await Playlist.create(ctx.request.body);
     ctx.status = 201;
-    const id = playlist.getDataValue('id')
+    const id = playlist.getDataValue('id');
     ctx.body = id;
   } catch (error) {
     ctx.status = 500;
@@ -115,48 +115,46 @@ router.get('playlist.getPeliculas', '/:id/peliculas', async (ctx) => {
     const peliculas = await getPeliculas(ctx.params.id);
     ctx.status = 200;
     ctx.body = peliculas;
-    console.log("Llamaste a la ruta get peliculas");
+    console.log('Llamaste a la ruta get peliculas');
   } catch (error) {
     ctx.status = 500;
     ctx.body = { error: error.message };
   }
-})
+});
 
 // Obtener las imagenes de las peliculas de una playlist
 router.get('playlist.getImagen', '/:id/imagen', async (ctx) => {
   try {
-    const lista_peliculas = await getPeliculas(ctx.params.id);
-    const imagenes = lista_peliculas.map(pelicula => pelicula.imagen)
+    const listaPeliculas = await getPeliculas(ctx.params.id);
+    const imagenes = listaPeliculas.map(pelicula => pelicula.imagen);
     ctx.status = 200;
     ctx.body = imagenes;
-    console.log("Llamaste a la ruta get imagenes");
+    console.log('Llamaste a la ruta get imagenes');
   } catch (error) {
     ctx.status = 500;
     ctx.body = { error: error.message };
   }
-})
+});
 
 // Obtener el usuario creador de la playlist
 router.get('playlist.getAutor', '/:id/autor', async (ctx) => {
   try {
     const playlist = await Playlist.findByPk(ctx.params.id);
     if (playlist) {
-      console.log("llamaste a la ruta get autor")
+      console.log('llamaste a la ruta get autor');
       const autorid = playlist.getDataValue('usuarioId');
       const autor = await Usuario.findByPk(autorid);
-      const autor_nombre = autor.getDataValue('username');
+      const autorNombre = autor.getDataValue('username');
       ctx.status = 200;
-      ctx.body = autor_nombre;
-
+      ctx.body = autorNombre;
     } else {
       ctx.status = 404;
       ctx.body = { error: 'Playlist nos found' };
     }
-
   } catch (error) {
     ctx.status = 500;
     ctx.body = { error: error.message };
   }
-})
+});
 
 module.exports = router;

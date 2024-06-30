@@ -1,4 +1,5 @@
 'use strict';
+
 const { Model } = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
@@ -8,12 +9,12 @@ module.exports = (sequelize, DataTypes) => {
         through: 'ChatUsuario',
         as: 'participantes',
         foreignKey: 'chatId',
-        otherKey: 'usuarioId'
+        otherKey: 'usuarioId',
       });
 
       Chat.hasMany(models.Message, {
         foreignKey: 'chatId',
-        as: 'messages'
+        as: 'messages',
       });
     }
   }

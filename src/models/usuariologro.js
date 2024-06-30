@@ -1,6 +1,7 @@
 'use strict';
+
 const {
-  Model
+  Model,
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class UsuarioLogro extends Model {
@@ -11,11 +12,9 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      UsuarioLogro.belongsTo(models.Usuario, {foreignKey: 'usuarioId'});
-      UsuarioLogro.belongsTo(models.Logro, {foreignKey: 'logroId'})
-
+      UsuarioLogro.belongsTo(models.Usuario, { foreignKey: 'usuarioId' });
+      UsuarioLogro.belongsTo(models.Logro, { foreignKey: 'logroId' });
     }
-
   }
   UsuarioLogro.init({
     id: {
@@ -38,7 +37,7 @@ module.exports = (sequelize, DataTypes) => {
         model: 'Logros',
         key: 'id',
       },
-    }
+    },
 
   }, {
     sequelize,

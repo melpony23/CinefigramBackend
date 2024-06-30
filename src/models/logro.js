@@ -35,7 +35,7 @@ module.exports = (sequelize, DataTypes) => {
         throw error;
       }
     }
-    
+
     // async countUsuarios() {
     //   const count = await UsuarioLogro.count({ where: { logroId: this.id } });
     //   return count;
@@ -49,8 +49,8 @@ module.exports = (sequelize, DataTypes) => {
 
     // }
 
-    calcularRareza(){
-      return "aa";
+    calcularRareza() {
+      return 'aa';
     }
   }
   Logro.init({

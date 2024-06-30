@@ -110,9 +110,9 @@ router.get('peliculas.search', '/search', async (ctx) => {
     const peliculas = await Pelicula.findAll({
       where: {
         titulo: {
-          [Op.iLike]: `%${search}%`
-        }
-      }
+          [Op.iLike]: `%${search}%`,
+        },
+      },
     });
 
     ctx.status = 200;
@@ -125,9 +125,9 @@ router.get('peliculas.search', '/search', async (ctx) => {
 
 // GET '/search' BUSCAR  VARIAS PELICULAS POR TITULO
 router.get('peliculas.search2', '/find_peliculas', async (ctx) => {
-  const id_peliculas = [];
+  const IdPeliculas = [];
   const { search } = ctx.query;
-  const queries = search.split(',')
+  const queries = search.split(',');
   for (const element of queries) {
     try {
       if (!element) {
@@ -140,23 +140,19 @@ router.get('peliculas.search2', '/find_peliculas', async (ctx) => {
       const pelicula = await Pelicula.findOne({
         where: {
           titulo: {
-            [Op.iLike]: `%${element}%`
-          }
-        }
-      }
-      );
-      const id = pelicula.getDataValue('id')
-      id_peliculas.push(id);
-
+            [Op.iLike]: `%${element}%`,
+          },
+        },
+      });
+      const id = pelicula.getDataValue('id');
+      IdPeliculas.push(id);
     } catch (error) {
       ctx.status = 500;
       ctx.body = { error: error.message };
     }
   };
   ctx.status = 200;
-  ctx.body = id_peliculas;
-
-
+  ctx.body = IdPeliculas;
 });
 
 module.exports = router;

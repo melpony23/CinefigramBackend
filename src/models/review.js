@@ -33,16 +33,16 @@ module.exports = (sequelize, DataTypes) => {
 
       if (reviewsCount === 1 && primerReview) {
         await Logro.agregarLogro(usuarioId, primerReview.id);
-        logrosOtorgados.push(primerReview)
+        logrosOtorgados.push(primerReview);
       }
 
       if (reviewsCount === 10 && reviewerExperto) {
         await Logro.agregarLogro(usuarioId, reviewerExperto.id);
-        logrosOtorgados.push(reviewerExperto)
+        logrosOtorgados.push(reviewerExperto);
       }
-      return logrosOtorgados
+      return logrosOtorgados;
     }
-}
+  }
   Review.init({
     id: {
       type: DataTypes.INTEGER,

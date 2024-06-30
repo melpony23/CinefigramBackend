@@ -44,7 +44,6 @@ router.get('logro.showOne', '/:id', async (ctx) => {
   }
 });
 
-
 // PATCH '/:id' ACTUALIZAR LOGRO
 router.patch('logro.udpate', '/:id', async (ctx) => {
   try {
@@ -67,7 +66,7 @@ router.patch('logro.udpate', '/:id', async (ctx) => {
   }
 });
 
-//Obtener los logros de un Usuario
+// Obtener los logros de un Usuario
 router.get('/usuarios/:id', async (ctx) => {
   try {
     const usuario = await Usuario.findByPk(ctx.params.id, {
@@ -85,7 +84,6 @@ router.get('/usuarios/:id', async (ctx) => {
       ctx.status = 200;
       ctx.body = usuario.logros;
     }
-
   } catch (error) {
     ctx.status = 500;
     ctx.body = { error: error.message };
@@ -97,10 +95,10 @@ router.post('/usuarios/:usuarioId/:logroId', async (ctx) => {
   const usuarioId = ctx.params.usuarioId;
   try {
     const response = await Logro.agregarALogro(usuarioId, logroId);
-    ctx.status = 200
+    ctx.status = 200;
     ctx.body = { message: 'Logro agregado al usuario exitosamente.' };
   } catch (error) {
-    ctx.status = 500
+    ctx.status = 500;
     ctx.body = { error: 'Error al agregar el logro al usuario.' };
   }
 });
