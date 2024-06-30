@@ -15,6 +15,27 @@ module.exports = (sequelize, DataTypes) => {
     }
 
     //  METODOS
+    static async agregarLogro(usuarioId, logroId) {
+      const { Usuario } = sequelize.models;
+      try {
+        const usuario = await Usuario.findByPk(usuarioId);
+        const logro = await Logro.findByPk(logroId);
+
+        if (!usuario) {
+          throw new Error('Usuario no encontrado');
+        }
+        if (!logro) {
+          throw new Error('Logro no encontrado');
+        }
+        // Agregar el logro al usuario
+        await usuario.addLogro(logro);
+        console.log(`Logro "${logro.titulo}" agregado al usuario "${usuario.username}".`);
+      } catch (error) {
+        console.error('Error al agregar el logro al usuario:', error);
+        throw error;
+      }
+    }
+    
     // async countUsuarios() {
     //   const count = await UsuarioLogro.count({ where: { logroId: this.id } });
     //   return count;
