@@ -71,6 +71,17 @@ router.get('reviews.showByUsuario', '/usuario/:id', async (ctx) => {
     }
 })
 
+// GET '/usuario/:id/count' OBTENER NUMERO DE REVIEWS HECHAS POR UN USUARIO
+router.get('reviews.countByUsuario', '/usuario/:id/count', async (ctx) => {
+    try {
+        const count = await Review.count({ where: { usuarioId: ctx.params.id } });
+        ctx.status = 200;
+        ctx.body = { count };
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+});
 
 
 // PATCH '/:id' ACTUALIZAR Review
@@ -113,6 +124,18 @@ router.delete('review.delete', '/:id', async (ctx) => {
         ctx.body = { error: error.message };
     }
 })
+
+// GET '/reviews/count/:id' OBTENER NUMERO DE REVIEWS DE UNA PELICULA
+router.get('reviews.countByPelicula', '/count/:id', async (ctx) => {
+    try {
+        const count = await Review.count({ where: { peliculaId: ctx.params.id } });
+        ctx.status = 200;
+        ctx.body = { count };
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+});
 
 module.exports = router;
 
