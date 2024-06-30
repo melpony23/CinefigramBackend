@@ -21,7 +21,28 @@ module.exports = (sequelize, DataTypes) => {
         as: 'pelicula',
       });
     }
-  }
+
+    static async checkLogros(usuarioId) {
+      const { Logro } = sequelize.models;
+      const logros = await Logro.findAll();
+      const primerReview = logros.find(logro => logro.titulo === 'Tu primera Review');
+      const reviewerExperto = logros.find(logro => logro.titulo === 'Reviewer Experto');
+      const logrosOtorgados = [];
+
+      const reviewsCount = await Review.count({ where: { usuarioId } });
+
+      if (reviewsCount === 1 && primerReview) {
+        await Logro.agregarLogro(usuarioId, primerReview.id);
+        logrosOtorgados.push(primerReview)
+      }
+
+      if (reviewsCount === 10 && reviewerExperto) {
+        await Logro.agregarLogro(usuarioId, reviewerExperto.id);
+        logrosOtorgados.push(reviewerExperto)
+      }
+      return logrosOtorgados
+    }
+}
   Review.init({
     id: {
       type: DataTypes.INTEGER,

@@ -8,8 +8,9 @@ const { Review } = require('../models');
 router.post('review.create', '/', async (ctx) => {
     try {
         const review = await Review.create(ctx.request.body);
+        const logros = await Review.checkLogros(ctx.request.body.usuarioId);
         ctx.status = 201;
-        ctx.body = review;
+        ctx.body = {review, logros};
     } catch (error) {
         ctx.status = 500;
         ctx.body = { error: error.message };
