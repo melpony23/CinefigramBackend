@@ -97,30 +97,66 @@ router.delete('Pelicula.delete', '/:id', async (ctx) => {
 
 // GET '/search' BUSCAR PELICULAS POR TITULO
 router.get('peliculas.search', '/search', async (ctx) => {
-    const { search } = ctx.query;
+  const { search } = ctx.query;
 
-    try {
-        if (!search) {
-            ctx.status = 400;
-            ctx.body = { error: 'Parámetro de búsqueda "search" requerido' };
-            return;
-        }
-
-        // Ajustar la búsqueda para utilizar la columna "titulo"
-        const peliculas = await Pelicula.findAll({
-            where: {
-                titulo: {
-                    [Op.iLike]: `%${search}%`
-                }
-            }
-        });
-
-        ctx.status = 200;
-        ctx.body = peliculas;
-    } catch (error) {
-        ctx.status = 500;
-        ctx.body = { error: error.message };
+  try {
+    if (!search) {
+      ctx.status = 400;
+      ctx.body = { error: 'Parámetro de búsqueda "search" requerido' };
+      return;
     }
+
+    // Ajustar la búsqueda para utilizar la columna "titulo"
+    const peliculas = await Pelicula.findAll({
+      where: {
+        titulo: {
+          [Op.iLike]: `%${search}%`
+        }
+      }
+    });
+
+    ctx.status = 200;
+    ctx.body = peliculas;
+  } catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+});
+
+// GET '/search' BUSCAR  VARIAS PELICULAS POR TITULO
+router.get('peliculas.search2', '/find_peliculas', async (ctx) => {
+  const id_peliculas = [];
+  const { search } = ctx.query;
+  const queries = search.split(',')
+  for (const element of queries) {
+    try {
+      if (!element) {
+        ctx.status = 400;
+        ctx.body = { error: 'Parámetro de búsqueda "search" requerido' };
+        return;
+      }
+
+      // Ajustar la búsqueda para utilizar la columna "titulo"
+      const pelicula = await Pelicula.findOne({
+        where: {
+          titulo: {
+            [Op.iLike]: `%${element}%`
+          }
+        }
+      }
+      );
+      const id = pelicula.getDataValue('id')
+      id_peliculas.push(id);
+
+    } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+    }
+  };
+  ctx.status = 200;
+  ctx.body = id_peliculas;
+
+
 });
 
 module.exports = router;

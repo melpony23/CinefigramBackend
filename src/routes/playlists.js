@@ -9,7 +9,8 @@ router.post('playlist.create', '/', async (ctx) => {
   try {
     const playlist = await Playlist.create(ctx.request.body);
     ctx.status = 201;
-    ctx.body = playlist;
+    const id = playlist.getDataValue('id')
+    ctx.body = id;
   } catch (error) {
     ctx.status = 500;
     ctx.body = { error: error.message };
@@ -57,10 +58,10 @@ router.get('playlist.showOne', '/unica/:id', async (ctx) => {
   }
 });
 
-// GET '/populares'  : MOSTRAR CANT DE PLAYLISTS POPULARES
+// GET '/populares'  : MOSTRAR CANT DE PLAYLISTS POPULARES (DEBEN SER PUBLICAS)
 router.get('playlist.populares', '/populares', async (ctx) => {
   try {
-    const playlists = await Playlist.findAll({ limit: 4, order: [['likes', 'DESC']] });
+    const playlists = await Playlist.findAll({ limit: 4, order: [['likes', 'DESC']], where: { esPublica: true } });
     ctx.status = 200;
     ctx.body = playlists;
   } catch (error) {
